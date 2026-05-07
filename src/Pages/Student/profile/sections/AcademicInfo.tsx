@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { FilterSearch, CalendarTick } from 'iconsax-react';
 import { ChevronDown, ClipboardList } from "lucide-react";
+import ProgressPath from "./progresspath";
+
 
 const Badge = ({
   children,
@@ -70,7 +72,7 @@ const SectionCard = ({
               className="flex items-center justify-between gap-2 border border-[#F2EEF4] dark:border-[#4B4B4B] rounded-xl px-4 py-2 bg-white dark:bg-[#2A2A2A] hover:bg-gray-50 dark:hover:bg-[#3B3B3B] transition-all cursor-pointer w-full md:w-auto min-w-[140px]"
             >
               <div className="flex items-center gap-2">
-                <FilterSearch size="16" className="text-[#626262] dark:text-white"  color="#626262" />
+                <FilterSearch size="16" className="text-[#626262] dark:text-white" color="#626262" />
                 <span className="text-[13px] font-medium text-gray-600 dark:text-[#A3A3A3]">
                   {filterValue}
                 </span>
@@ -182,6 +184,7 @@ const AcademicInfo = () => {
       <div className="mx-auto">
 
         {/* ---------------- My Courses ---------------- */}
+        <ProgressPath />
 
         <SectionCard title="My Courses" hasFilter={false}>
           <div className="space-y-3">
@@ -268,7 +271,7 @@ const AcademicInfo = () => {
                   const s = status?.toLowerCase() || '';
                   switch (s) {
                     case 'in progress':
-                    case 'in_progress': 
+                    case 'in_progress':
                       return 'bg-[#FFEDDE] dark:bg-[#F67300]/10 text-[#F67300] dark:text-[#ff9d4d]';
                     case 'submitted':
                     case 'graded':
@@ -316,7 +319,7 @@ const AcademicInfo = () => {
                       <div className="flex flex-col items-start sm:items-end gap-3 w-full lg:w-auto min-w-50">
                         <div className="flex items-center gap-2 text-[#626262] dark:text-[#A3A3A3]">
                           <div className="iconStyle dark:bg-[#3B3B3B] dark:border-[#4B4B4B]">
-                            <CalendarTick size="16" className="text-[#626262] dark:text-white"  color="currentColor" />
+                            <CalendarTick size="16" className="text-[#626262] dark:text-white" color="currentColor" />
                           </div>
                           <span className="text-[12px] md:text-base font-medium">
                             {item.dueDate}
