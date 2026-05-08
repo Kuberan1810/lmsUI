@@ -1,9 +1,23 @@
 import React, { useState, useMemo, useRef } from 'react';
 import { SearchNormal1, More, ArrowLeft2, ArrowRight2, DocumentUpload, Sort, CloseCircle } from 'iconsax-react';
-import { SortAscIcon } from 'lucide-react';
+import { ChevronDown, ChevronsDownIcon, SortAscIcon } from 'lucide-react';
 
 import { mockStudents } from '../mockData';
 
+const course = [
+  { id: 1, name: "AM101 - AI / ML Frontier AI Engineer" },
+  { id: 2, name: "AM101 - AI / ML Frontier AI Engineer" },
+  { id: 3, name: "AM101 - AI / ML Frontier AI Engineer" },
+  { id: 4, name: "AM101 - AI / ML Frontier AI Engineer" },
+  { id: 5, name: "AM101 - AI / ML Frontier AI Engineer" },
+]
+
+const batches = [
+  { id: 1, name: "AM101 - AI / ML Frontier AI Engineer01" },
+  { id: 2, name: "AM101 - AI / ML Frontier AI Engineer02" },
+  { id: 3, name: "AM101 - AI / ML Frontier AI Engineer03" },
+  { id: 4, name: "AM101 - AI / ML Frontier AI Engineer04" },
+]
 const StatusBadge = ({ status }: { status: string }) => {
   const styles: Record<string, string> = {
     Verified: 'bg-[#047C2E]/10 text-[#047C2E] dark:bg-green-500/20 dark:text-green-400',
@@ -23,6 +37,11 @@ const CertificateTableSection = () => {
   const [sortOrder, setSortOrder] = useState<'Newest' | 'Oldest' | 'A-Z' | 'Z-A'>('Newest');
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
+
+  const [selectCourse, setselectedCourse] = useState(false);
+  const [selectedCourseName, setSelectedCourseName] = useState<string | null>(null);
+  const [isBatchOpen, setIsBatchOpen] = useState(false);
+  const [selectedBatchName, setSelectedBatchName] = useState<string | null>(null);
 
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isSortOpen, setIsSortOpen] = useState(false);
@@ -66,6 +85,14 @@ const CertificateTableSection = () => {
       data = data.filter(item => item.certificateStatus === statusFilter);
     }
 
+    if (selectedCourseName) {
+      data = data.filter(item => item.course === selectedCourseName);
+    }
+
+    if (selectedBatchName) {
+      data = data.filter(item => item.batches.some(b => b.includes(selectedBatchName)));
+    }
+
     data.sort((a, b) => {
       switch (sortOrder) {
         case 'Newest':
@@ -92,7 +119,7 @@ const CertificateTableSection = () => {
 
   React.useEffect(() => {
     setCurrentPage(1);
-  }, [searchTerm, statusFilter, sortOrder]);
+  }, [searchTerm, statusFilter, sortOrder, selectedCourseName, selectedBatchName]);
 
   return (
     <div className="space-y-6">
@@ -103,7 +130,7 @@ const CertificateTableSection = () => {
         className="hidden"
         accept=".pdf,.doc,.docx,.jpg,.png"
       />
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="flex flex-col lg:flex-row items-start lg:items-center gap-4">
         <div className="relative w-full sm:w-[400px]">
           <SearchNormal1 className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} color="currentColor" />
           <input
@@ -122,7 +149,8 @@ const CertificateTableSection = () => {
             </button>
           )}
         </div>
-        <div className="flex items-center gap-3 w-full sm:w-auto relative">
+
+        {/* <div className="flex items-center gap-3 w-full sm:w-auto relative">
           <div className="relative">
             <button
               onClick={() => { setIsFilterOpen(!isFilterOpen); setIsSortOpen(false); }}
@@ -172,107 +200,176 @@ const CertificateTableSection = () => {
               </div>
             )}
           </div>
-        </div>
-      </div>
+        </div>*/}
 
-      <div className="boxStyle overflow-hidden mt-6 !p-0">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="dark:border-[#3B3B3B] text-[#222222] dark:text-gray-400 bg-[#FFFBF8] dark:bg-[#2A2A2A]">
-                <th className="px-6 py-5 font-medium text-[16px] whitespace-nowrap">Student name</th>
-                <th className="px-6 py-5 font-medium text-[16px] whitespace-nowrap">Student Id</th>
-                <th className="px-6 py-5 font-medium text-[16px] whitespace-nowrap">Course</th>
-                <th className="px-6 py-5 font-medium text-[16px] whitespace-nowrap">Status</th>
-                <th className="px-6 py-5 font-medium text-[16px] whitespace-nowrap">Completion date</th>
-                <th className="px-6 py-5 font-medium text-[16px] text-center whitespace-nowrap">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-50 dark:divide-[#3B3B3B]">
-              {paginatedData.length > 0 ? (
-                paginatedData.map((student, idx) => (
-                  <tr key={idx} className="hover:bg-gray-50/50 dark:hover:bg-[#2A2A2A] transition-colors">
-                    <td className="px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <img src={student.avatar} alt="" className="w-[35px] h-[35px] rounded-full object-cover" />
-                        <div>
-                          <p className="text-[16px] font-medium text-[#222222] dark:text-white leading-tight">{student.name}</p>
-                          <p className="text-[16px] text-[#767676] dark:text-gray-400 mt-0.5">{student.email}</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-6 py-4 text-[16px] text-[#222222] dark:text-gray-400">{student.id}</td>
-                    <td className="px-6 py-4">
-                      <div className="text-[14px] text-[#333333] dark:text-gray-400 leading-tight">{student.course}</div>
-                      {student.courseSubtitle && (
-                        <div className="text-[14px] text-[#333333] dark:text-gray-400 mt-1">{student.courseSubtitle}</div>
-                      )}
-                    </td>
-                    <td className="px-6 py-4">
-                      <StatusBadge status={student.certificateStatus} />
-                    </td>
-                    <td className="px-6 py-4 text-[16px] text-[#222222] dark:text-gray-400">{student.completionDate}</td>
-                    <td className="px-6 py-4 text-center">
-                      {student.action === 'Upload' ? (
-                        <button
-                          onClick={() => handleUploadClick(student.id)}
-                          className="flex items-center gap-2 px-3 py-1 text-[#F27121] hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg text-[14px] font-medium transition-colors mx-auto cursor-pointer"
-                        >
-                          <DocumentUpload size={18} color="currentColor" variant="Bold" />
-                          Upload
-                        </button>
-                      ) : (
-                        <button className="p-2 text-[#575757] hover:text-gray-600 dark:hover:text-gray-200 transition-colors mx-auto cursor-pointer">
-                          <More size={20} className="rotate-90" color="currentColor" />
-                        </button>
-                      )}
-                    </td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td colSpan={6} className="px-6 py-10 text-center text-gray-500 dark:text-gray-400">
-                    No results found matching your criteria.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center sm:justify-end gap-2 mt-4 pr-2">
-          <button
-            onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
-            disabled={currentPage === 1}
-            className={`w-[32px] h-[32px] flex items-center justify-center rounded-[6px] border border-gray-100 dark:border-[#3B3B3B] transition-colors cursor-pointer ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:bg-gray-50 dark:hover:bg-[#333333]'
-              }`}
-          >
-            <ArrowLeft2 size={14} color="currentColor" />
-          </button>
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+        <div className="flex flex-col md:flex-row lg:flex-row items-start md:items-center gap-3 w-auto md:ml-40">
+          <div className="relative w-auto">
             <button
-              key={page}
-              onClick={() => setCurrentPage(page)}
-              className={`w-[32px] h-[32px] flex items-center justify-center rounded-[6px] text-[12px] font-medium transition-colors cursor-pointer ${currentPage === page ? 'bg-[#F67300] text-white' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#333333]'
-                }`}
+              onClick={() => { setselectedCourse(!selectCourse); setIsBatchOpen(false); }}
+              className='w-full md:w-auto h-[40px] bg-[#F6810C] text-[white] rounded-[8px] px-[22px] py-[8px] text-[14px] font-semibold flex justify-between items-center gap-2 cursor-pointer whitespace-nowrap'
             >
-              {page}
+              {selectedCourseName || "Select Course"} <ChevronDown size={18} color='white' />
             </button>
-          ))}
-          <button
-            onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
-            disabled={currentPage === totalPages}
-            className={`w-[32px] h-[32px] flex items-center justify-center rounded-[6px] border border-gray-100 dark:border-[#3B3B3B] transition-colors cursor-pointer ${currentPage === totalPages ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:bg-gray-50 dark:hover:bg-[#333333]'
-              }`}
-          >
-            <ArrowRight2 size={14} color="currentColor" />
-          </button>
+
+            {selectCourse && (
+              <div className="absolute left-0 mt-2 w-64 bg-white dark:bg-[#242424] border border-gray-200 dark:border-[#3B3B3B] rounded-xl shadow-xl z-20 py-1 overflow-hidden">
+                {course.map((item) => (
+                  <button
+                    key={item.id}
+                    onClick={() => {
+                      setSelectedCourseName(item.name);
+                      setselectedCourse(false);
+                      setSelectedBatchName(null);
+                    }}
+                    className="w-full text-left px-4 py-2 text-[13px] text-[#333333] dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2A2A2A] transition-colors cursor-pointer"
+                  >
+                    {item.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {selectedCourseName && (
+            <div className="relative w-auto justify-end">
+              <button
+                onClick={() => { setIsBatchOpen(!isBatchOpen); setselectedCourse(false); }}
+                className='w-full md:w-auto h-[40px] bg-[#F6810C] text-[white] rounded-[8px] px-[16px] py-[8px] text-[14px] font-semibold flex justify-between items-center gap-2 cursor-pointer whitespace-nowrap'
+              >
+                {selectedBatchName || "Select Batch"} <ChevronDown size={18} color='white' />
+              </button>
+
+              {isBatchOpen && (
+                <div className="absolute left-0 mt-2 w-72 bg-white dark:bg-[#242424] border border-gray-200 dark:border-[#3B3B3B] rounded-xl shadow-xl z-20 py-1 overflow-hidden">
+                  {batches.map((item) => (
+                    <button
+                      key={item.id}
+                      onClick={() => {
+                        setSelectedBatchName(item.name);
+                        setIsBatchOpen(false);
+                      }}
+                      className="w-full text-left px-4 py-2 text-[13px] text-[#333333] dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-[#2A2A2A] transition-colors cursor-pointer"
+                    >
+                      {item.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {selectedCourseName && selectedBatchName ? (
+        <>
+          <div className="mt-8 mb-4">
+            <h3 className="text-[20px] font-medium text-[#333333] dark:text-white">{selectedCourseName}</h3>
+          </div>
+
+          <div className="boxStyle overflow-hidden !p-0">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="dark:border-[#3B3B3B] text-[#222222] dark:text-gray-400 bg-[#FFFBF8] dark:bg-[#2A2A2A]">
+                    <th className="px-6 py-5 font-medium text-[16px] whitespace-nowrap">Student name</th>
+                    <th className="px-6 py-5 font-medium text-[16px] whitespace-nowrap">Student Id</th>
+                    <th className="px-6 py-5 font-medium text-[16px] whitespace-nowrap">Course</th>
+                    <th className="px-6 py-5 font-medium text-[16px] whitespace-nowrap">Status</th>
+                    <th className="px-6 py-5 font-medium text-[16px] whitespace-nowrap">Completion date</th>
+                    <th className="px-6 py-5 font-medium text-[16px] text-center whitespace-nowrap">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-50 dark:divide-[#3B3B3B]">
+                  {paginatedData.length > 0 ? (
+                    paginatedData.map((student, idx) => (
+                      <tr key={idx} className="hover:bg-gray-50/50 dark:hover:bg-[#2A2A2A] transition-colors">
+                        <td className="px-6 py-4">
+                          <div className="flex items-center gap-3">
+                            <img src={student.avatar} alt="" className="w-[35px] h-[35px] rounded-full object-cover" />
+                            <div>
+                              <p className="text-[16px] font-medium text-[#222222] dark:text-white leading-tight">{student.name}</p>
+                              <p className="text-[16px] text-[#767676] dark:text-gray-400 mt-0.5">{student.email}</p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="px-6 py-4 text-[16px] text-[#222222] dark:text-gray-400">{student.id}</td>
+                        <td className="px-6 py-4">
+                          <div className="text-[14px] text-[#333333] dark:text-gray-400 leading-tight">{student.course}</div>
+                          {student.courseSubtitle && (
+                            <div className="text-[14px] text-[#333333] dark:text-gray-400 mt-1">{student.courseSubtitle}</div>
+                          )}
+                        </td>
+                        <td className="px-6 py-4">
+                          <StatusBadge status={student.certificateStatus} />
+                        </td>
+                        <td className="px-6 py-4 text-[16px] text-[#222222] dark:text-gray-400">{student.completionDate}</td>
+                        <td className="px-6 py-4 text-center">
+                          {student.action === 'Upload' ? (
+                            <button
+                              onClick={() => handleUploadClick(student.id)}
+                              className="flex items-center gap-2 px-3 py-1 text-[#F27121] hover:bg-orange-50 dark:hover:bg-orange-500/10 rounded-lg text-[14px] font-medium transition-colors mx-auto cursor-pointer"
+                            >
+                              <DocumentUpload size={18} color="currentColor" variant="Bold" />
+                              Upload
+                            </button>
+                          ) : (
+                            <button className="px-6 font-medium text-[14px] text-[#F27121] bg-[#FFF7ED] rounded-full mx-auto cursor-pointer">
+                              View
+                            </button>
+                          )}
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={6} className="px-6 py-10 text-center text-gray-500 dark:text-gray-400">
+                        No results found matching your criteria.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {totalPages > 1 && (
+            <div className="flex items-center justify-center sm:justify-end gap-2 mt-4 pr-2">
+              <button
+                onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))}
+                disabled={currentPage === 1}
+                className={`w-[32px] h-[32px] flex items-center justify-center rounded-[6px] border border-gray-100 dark:border-[#3B3B3B] transition-colors cursor-pointer ${currentPage === 1 ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:bg-gray-50 dark:hover:bg-[#333333]'
+                  }`}
+              >
+                <ArrowLeft2 size={14} color="currentColor" />
+              </button>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <button
+                  key={page}
+                  onClick={() => setCurrentPage(page)}
+                  className={`w-[32px] h-[32px] flex items-center justify-center rounded-[6px] text-[12px] font-medium transition-colors cursor-pointer ${currentPage === page ? 'bg-[#F67300] text-white' : 'text-gray-500 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-[#333333]'
+                    }`}
+                >
+                  {page}
+                </button>
+              ))}
+              <button
+                onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
+                disabled={currentPage === totalPages}
+                className={`w-[32px] h-[32px] flex items-center justify-center rounded-[6px] border border-gray-100 dark:border-[#3B3B3B] transition-colors cursor-pointer ${currentPage === totalPages ? 'text-gray-300 cursor-not-allowed' : 'text-gray-500 hover:bg-gray-50 dark:hover:bg-[#333333]'
+                  }`}
+              >
+                <ArrowRight2 size={14} color="currentColor" />
+              </button>
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="flex flex-col items-center justify-center py-20 text-gray-400 bg-gray-50/50 dark:bg-[#2A2A2A]/20 rounded-[10px] border-2 border-gray-100 dark:border-[#3B3B3B] mt-6">
+          <p className="text-[16px] font-medium text-[#767676]">Please select a course and batch to view student data</p>
         </div>
       )}
     </div>
   );
 };
 
-export default CertificateTableSection
+export default CertificateTableSection;
