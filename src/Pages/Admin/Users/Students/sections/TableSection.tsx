@@ -1,21 +1,20 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
-  Search, 
-  MoreVertical, 
-  ChevronLeft, 
-  ChevronRight, 
-  Mail, 
-  FileText, 
-  Users, 
-  Trash2, 
-  ListFilter, 
+import {
+  Search,
+  MoreVertical,
+  ChevronLeft,
+  ChevronRight,
+  Mail,
+  FileText,
+  Users,
+  Trash2,
+  ListFilter,
   SlidersHorizontal,
   ChevronDown,
   Check
 } from "lucide-react";
 
-import { Sort, Add } from 'iconsax-react';
 
 import { mockStudents, type Student } from '../mockData';
 
