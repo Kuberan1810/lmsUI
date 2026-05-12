@@ -38,7 +38,7 @@ const Header = () => {
   let header =
     headerMap[`/${path}`] || {
       title: "Dashboard",
-      subtitle: "Welcome ",
+      subtitle: "Welcome, ",
     };
 
   // Skip overriding header title for assignments as per user request
@@ -111,7 +111,7 @@ const Header = () => {
           "
         >
           {header.subtitle}
-          {path === "dashboard" && user?.name}
+          {/* {path === "dashboard" && user?.name} */}
 
         </p>
       </div>

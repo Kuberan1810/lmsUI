@@ -19,7 +19,7 @@ const PlatformList = [
   { label: "Community", icon: People, path: "/student/community" },
   { label: "Chat", icon: Messages3, path: "/student/chat" },
   { label: "Test", icon: ClipboardText, path: "/student/test" },
-  { label: "Attendance", icon: CalendarTick, path: "/student/attendance", comingSoon: true },
+  { label: "Attendance", icon: CalendarTick, path: "/student/attendance", comingSoon: false },
 ];
 
 type Props = {

@@ -1,5 +1,6 @@
 import { useAppSelector } from "../../../store/hooks";
 import { useNavigate, useLocation } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import TestSectionNew from './section/TestSectionNew';
 import TestListCard from './section/TestListCard';
 import logo from "../../../assets/Images/home/coirei-logo-orange.png";
@@ -23,11 +24,16 @@ const Test = () => {
     }
 
     return (
-        <div className="p-6 md:p-10 bg-[#F9FAFB] min-h-screen font-['Urbanist']">
+        <div className="p-6 md:p-10 bg-[#F9FAFB] dark:bg-[#1E1E1E] min-h-screen font-['Urbanist'] transition-colors duration-300">
             <div className="flex justify-between items-center mb-10">
-                <div>
-                    <h1 className="text-3xl font-bold text-[#333333]">Available Tests</h1>
-                    <p className="text-gray-500 mt-2 text-lg">Choose a test to view details and start when scheduled.</p>
+                <div className="flex items-start gap-4">
+                    <button onClick={() => navigate(-1)} className="p-2 hover:bg-gray-200 dark:hover:bg-[#3B3B3B] rounded-full transition-colors mt-1 cursor-pointer">
+                        <ArrowLeft className="w-6 h-6 text-[#333] dark:text-white" />
+                    </button>
+                    <div>
+                        <h1 className="text-3xl font-bold text-[#333333] dark:text-white">Available Tests</h1>
+                        <p className="text-gray-500 dark:text-[#A3A3A3] mt-2 text-lg">Choose a test to view details and start when scheduled.</p>
+                    </div>
                 </div>
                 <img src={logo} alt="logo" className="w-32 hidden md:block" />
             </div>

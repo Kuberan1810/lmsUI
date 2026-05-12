@@ -81,75 +81,81 @@ export default function AppRoutes() {
         <Routes>
 
             {/* PUBLIC */}
-            <Route path="/" element={<Login />} />
-            <Route path="/login" element={<Login />} />
+            {/* <Route path="/" element={<Login />} /> */}
+            {/* <Route path="/login" element={<Login />} /> */}
+            <Route path="" element={<StudentLayout />}>
 
-            {/* STUDENT */}
-            <Route element={<ProtectedRoute allowedRole="student" />}>
-                <Route path="/student" element={<StudentLayout />}>
-                    <Route path="dashboard" element={<Dashboard />} />
-
-                    <Route path="courses" element={<Courses />} />
-                    <Route path="courses/:id" element={<CourseDetails />} />
-                    <Route path="courses/:courseId/lessons/:lessonId" element={<LessonDetails />} />
-
-                    <Route path="assignments" element={<Assignments />} />
-                    <Route path="assignment/:assignmentSlug" element={<AssignmentList />} />
-                    <Route path="assignment/:assignmentSlug/view-submission" element={<ViewSubmission />} />
-                    <Route path="assignment/:assignmentSlug/submit" element={<AssignSubmission />} />
-                    <Route path="community" element={<Community />} />
-                    <Route path="chat" element={<Chat />} />
-                    <Route path="chats" element={<Chats />} />
-
-                    <Route path="attendance" element={<Attendance />} />
-                </Route>
-                <Route path="/student/test" element={<Test />} />
-                <Route path="/student/test/:testname" element={<TestQuestions />} />
-                <Route path="/student/live-class" element={<LiveClassRoom />} />
-
-                <Route path="student/profile" element={<Profile />} />
-                <Route path="/settings" element={<Settings />} />
-
+                <Route path="/" element={<Dashboard />} />
             </Route>
 
+            {/* STUDENT */}
+            {/* <Route element={<ProtectedRoute allowedRole="student" />}> */}
+            <Route path="/student" element={<StudentLayout />}>
+                <Route path="dashboard" element={<Dashboard />} />
+
+                <Route path="dashboard" element={<Dashboard />} />
+
+                <Route path="courses" element={<Courses />} />
+                <Route path="courses/:id" element={<CourseDetails />} />
+                <Route path="courses/:courseId/lessons/:lessonId" element={<LessonDetails />} />
+
+                <Route path="assignments" element={<Assignments />} />
+                <Route path="assignment/:assignmentSlug" element={<AssignmentList />} />
+                <Route path="assignment/:assignmentSlug/view-submission" element={<ViewSubmission />} />
+                <Route path="assignment/:assignmentSlug/submit" element={<AssignSubmission />} />
+                <Route path="community" element={<Community />} />
+                <Route path="chat" element={<Chat />} />
+                <Route path="chats" element={<Chats />} />
+
+                <Route path="attendance" element={<Attendance />} />
+            </Route>
+            <Route path="/student/test" element={<Test />} />
+            <Route path="/student/test/:testname" element={<TestQuestions />} />
+            <Route path="/student/live-class" element={<LiveClassRoom />} />
+
+            <Route path="student/profile" element={<Profile />} />
+            <Route path="/settings" element={<Settings />} />
+
+            {/* </Route> */}
+
             {/* INSTRUCTOR */}
-            <Route element={<ProtectedRoute allowedRole="instructor" />}>
-                <Route path="/instructor/dashboard" element={<InstructorDashboard />} />
+            {/* <Route element={<ProtectedRoute allowedRole="instructor" />}> */}
+            <Route path="/instructor/dashboard" element={<InstructorDashboard />} />
 
-                <Route path="/instructor/students" element={<StudentsPage />} />
-                <Route path="/instructor/students/profile/:id" element={<StudentProfilePage />} />
-                <Route path="/instructor/tests/results" element={<TestResultsPage />} />
-                <Route path="/instructor/tests/review/:testId/:submissionId" element={<ReviewTestPage />} />
-                <Route path="/instructor/batch-details/:batchId" element={<Batches />} />
-                <Route path="/instructor/batch-details/upload-resources/:chapterId" element={<UploadResources />} />
-                <Route path="/instructor/batch-details/resource-info/:chapterId" element={<ResourceInfoSection />} />
-                <Route path="/instructor/batch-details/test-section/:testId" element={<TestSection />} />
+            <Route path="/instructor/students" element={<StudentsPage />} />
+            <Route path="/instructor/students/profile/:id" element={<StudentProfilePage />} />
+            <Route path="/instructor/tests/results" element={<TestResultsPage />} />
+            <Route path="/instructor/tests/review/:testId/:submissionId" element={<ReviewTestPage />} />
+            <Route path="/instructor/batch-details/:batchId" element={<Batches />} />
+            <Route path="/instructor/batch-details/upload-resources/:chapterId" element={<UploadResources />} />
+            <Route path="/instructor/batch-details/resource-info/:chapterId" element={<ResourceInfoSection />} />
+            <Route path="/instructor/batch-details/test-section/:testId" element={<TestSection />} />
 
-                <Route path="/instructor/chat" element={<InstructorChat />} />
-                <Route path="/instructor/community" element={<InstructorCommunity />} />
-                <Route path="/instructor/profile" element={<InstructorProfile />} />
+            <Route path="/instructor/chat" element={<InstructorChat />} />
+            <Route path="/instructor/community" element={<InstructorCommunity />} />
+            <Route path="/instructor/profile" element={<InstructorProfile />} />
 
-                {/* Creation Pages */}
-                <Route path="/instructor/create-class" element={<CreateClassPage />} />
-                <Route path="/instructor/create-course" element={<CreateCoursePage />} />
-                <Route path="/instructor/add-student" element={<AddStudentPage />} />
-                <Route path="/instructor/create-announcement" element={<CreateAnnouncementPage />} />
-                <Route path="/instructor/create-test" element={<CreateTestPage />} />
+            {/* Creation Pages */}
+            <Route path="/instructor/create-class" element={<CreateClassPage />} />
+            <Route path="/instructor/create-course" element={<CreateCoursePage />} />
+            <Route path="/instructor/add-student" element={<AddStudentPage />} />
+            <Route path="/instructor/create-announcement" element={<CreateAnnouncementPage />} />
+            <Route path="/instructor/create-test" element={<CreateTestPage />} />
 
 
 
-                {/* ASSIGNMENTS */}
-                {/* <Route path="/instructor/assignments/new" element={<CreateAssignmentDetailsPage />} />
+            {/* ASSIGNMENTS */}
+            {/* <Route path="/instructor/assignments/new" element={<CreateAssignmentDetailsPage />} />
             <Route path="/instructor/assignments/:id" element={<AssignmentDetailsPage />} />
             <Route path="/instructor/assignments/:id/edit" element={<CreateAssignmentDetailsPage />} />
             <Route path="/instructor/assignments/:id/submissions" element={<AssignmentSubmissionsPage />} /> */}
 
 
-                <Route path="/instructor/create-assignment/details" element={<CreateAssignmentPage />} />
-                <Route path="/instructor/assignment-details" element={<AssignmentDetailsPage />} />
-                <Route path="/instructor/assignment/:assignmentSlug/review" element={<AssignmentSubmissionsPage />} />
-                <Route path="/instructor/create-assignment" element={<CreateAssignmentDetailsPage />} />
-            </Route>
+            <Route path="/instructor/create-assignment/details" element={<CreateAssignmentPage />} />
+            <Route path="/instructor/assignment-details" element={<AssignmentDetailsPage />} />
+            <Route path="/instructor/assignment/:assignmentSlug/review" element={<AssignmentSubmissionsPage />} />
+            <Route path="/instructor/create-assignment" element={<CreateAssignmentDetailsPage />} />
+            {/* </Route> */}
 
             {/* ADMIN */}
             {/* <Route element={<ProtectedRoute allowedRole="admin" />}> */}

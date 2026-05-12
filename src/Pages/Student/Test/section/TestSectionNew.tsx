@@ -97,7 +97,7 @@ export default function TestSectionNew() {
         </div>
 
         <button
-          className={`start-btn text-white px-8 py-3 rounded-2xl font-bold transition-all shadow-lg shadow-orange-50
+          className={`start-btn text-white px-8 py-3 rounded-2xl font-bold transition-all 
              ${(testReady && !finishStatus) ? 'bg-[#F67300] hover:bg-orange-600 cursor-pointer' : 'bg-gray-400 opacity-50 cursor-not-allowed'}`}
           onClick={changeStatus}
           disabled={!testReady || finishStatus}

@@ -117,10 +117,10 @@ const AcademicInfo = () => {
   const attendanceOptions = ['All status', 'Present', 'Absent', 'Holiday'];
 
   const attendanceData: any[] = [
-    // { sno: 1, date: "12/01/2026", class: "AI Agent", status: "Present" },
-    // { sno: 2, date: "13/01/2026", class: "Web Development", status: "Present" },
-    // { sno: 3, date: "14/01/2026", class: "Machine Learning", status: "Absent" },
-    // { sno: 4, date: "15/01/2026", class: "AI Agent", status: "Present" },
+    { sno: 1, date: "12/01/2026", class: "AI Agent", status: "Present" },
+    { sno: 2, date: "13/01/2026", class: "Web Development", status: "Present" },
+    { sno: 3, date: "14/01/2026", class: "Machine Learning", status: "Absent" },
+    { sno: 4, date: "15/01/2026", class: "AI Agent", status: "Present" },
   ];
 
   const filteredAttendance = attendanceData.filter(item =>
@@ -131,34 +131,34 @@ const AcademicInfo = () => {
   const assignmentOptions = ['All status', 'In Progress', 'Submitted'];
 
   const assignmentData: any[] = [
-    // {
-    //   title: "Build Q&A system using RAG",
-    //   course: "AM101 - AI / ML Frontier AI Engineer",
-    //   desc: "Building a Question-Answering (Q&A) system using Retrieval-Augmented Generation (RAG)",
-    //   status: "In Progress",
-    //   dueDate: "Due Jan 26, 11:59 PM",
-    //   btnText: "View Assignment",
-    //   btnColor: "orange",
-    // },
-    // {
-    //   title: "Implement PDF-based Q&A using Vector Database",
-    //   course: "AM101 - AI / ML Frontier AI Engineer",
-    //   desc: "Extract content from PDFs, store embeddings, and answer user queries using vector search",
-    //   status: "Submitted",
-    //   dueDate: "Submitted on: Jan 18, 12:06 PM",
-    //   btnText: "Submitted",
-    //   btnColor: "gray",
-    //   mark: "Mark :75%",
-    // },
-    // {
-    //   title: "Create a Search Interface for System Logs",
-    //   course: "SS102 - System and Software System Pro",
-    //   desc: "Simulate quantum entanglement concepts using code and visualize quantum state behavior.",
-    //   status: "In Progress",
-    //   dueDate: "Due Jan 26, 11:59 PM",
-    //   btnText: "View Assignment",
-    //   btnColor: "orange",
-    // },
+    {
+      title: "Build Q&A system using RAG",
+      course: "AM101 - AI / ML Frontier AI Engineer",
+      desc: "Building a Question-Answering (Q&A) system using Retrieval-Augmented Generation (RAG)",
+      status: "In Progress",
+      dueDate: "Due Jan 26, 11:59 PM",
+      btnText: "View Assignment",
+      btnColor: "orange",
+    },
+    {
+      title: "Implement PDF-based Q&A using Vector Database",
+      course: "AM101 - AI / ML Frontier AI Engineer",
+      desc: "Extract content from PDFs, store embeddings, and answer user queries using vector search",
+      status: "Submitted",
+      dueDate: "Submitted on: Jan 18, 12:06 PM",
+      btnText: "Submitted",
+      btnColor: "gray",
+      mark: "Mark :75%",
+    },
+    {
+      title: "Create a Search Interface for System Logs",
+      course: "SS102 - System and Software System Pro",
+      desc: "Simulate quantum entanglement concepts using code and visualize quantum state behavior.",
+      status: "In Progress",
+      dueDate: "Due Jan 26, 11:59 PM",
+      btnText: "View Assignment",
+      btnColor: "orange",
+    },
   ];
 
   const filteredAssignments = assignmentData.filter(item =>
@@ -169,10 +169,10 @@ const AcademicInfo = () => {
   const testOptions = ['All status', 'Pass', 'Fail'];
 
   const testData: any[] = [
-    // { sno: 1, date: "23 Jan 2026", name: "Test name", mark: 35, result: "Fail" },
-    // { sno: 2, date: "23 Jan 2026", name: "Test name", mark: 35, result: "Pass" },
-    // { sno: 3, date: "23 Jan 2026", name: "Test name", mark: 35, result: "Pass" },
-    // { sno: 4, date: "23 Jan 2026", name: "Test name", mark: 35, result: "Pass" },
+    { sno: 1, date: "23 Jan 2026", name: "Test name", mark: 35, result: "Fail" },
+    { sno: 2, date: "23 Jan 2026", name: "Test name", mark: 85, result: "Pass" },
+    { sno: 3, date: "23 Jan 2026", name: "Test name", mark: 90, result: "Pass" },
+    { sno: 4, date: "23 Jan 2026", name: "Test name", mark: 75, result: "Pass" },
   ];
 
   const filteredTests = testData.filter(item =>

@@ -119,33 +119,8 @@ export const getStudentDashboardAssignments = async (status?: string, date?: str
  * in one multipart/form-data request.
  */
 export const createAssignment = async (formData: FormData): Promise<any> => {
-    const token = sessionStorage.getItem("token");
-
-    const response = await fetch(`${BASE_URL}/assignments/`, {
-        method: "POST",
-        body: formData,
-        headers: {
-            "Authorization": `Bearer ${token}`,
-            "accept": "application/json"
-            // Let the browser set Content-Type to multipart/form-data with boundary natively
-        }
-    });
-
-    if (!response.ok) {
-        let errorData;
-        try {
-            errorData = await response.json();
-        } catch (e) {
-            errorData = await response.text();
-        }
-        console.error("Assignment creation failed:", {
-            status: response.status,
-            data: errorData
-        });
-        throw new Error(`Assignment creation failed with status: ${response.status}. Details: ${JSON.stringify(errorData)}`);
-    }
-
-    return await response.json();
+    const response = await api.post("/assignments/", formData);
+    return response.data;
 };
 
 /** POST /assignments/{assignment_id}/resources */
@@ -155,22 +130,8 @@ export const uploadAssignmentResources = async (assignmentId: number | string, f
         formData.append("files", file); // Must match 'files' key exactly as Swagger demands
     });
 
-    const token = sessionStorage.getItem("token");
-
-    const response = await fetch(`${BASE_URL}/assignments/${assignmentId}/resources`, {
-        method: "POST",
-        body: formData,
-        headers: {
-            "Authorization": `Bearer ${token}`,
-            "accept": "application/json"
-        }
-    });
-
-    if (!response.ok) {
-        throw new Error(`Upload failed with status: ${response.status}`);
-    }
-
-    return await response.json();
+    const response = await api.post(`/assignments/${assignmentId}/resources`, formData);
+    return response.data;
 };
 
 /** DELETE /assignments/{assignment_id} */

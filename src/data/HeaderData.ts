@@ -5,7 +5,7 @@ export const headerMap: Record<string, { title: string; subtitle: string }> = {
 
     "/dashboard": {
         title: "Dashboard",
-        subtitle: "Welcome ",
+        subtitle: "Welcome Naveen",
     },
     "/courses": {
         title: "Courses",

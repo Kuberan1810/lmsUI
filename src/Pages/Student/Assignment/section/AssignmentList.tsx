@@ -132,7 +132,18 @@ const AssignmentList: React.FC<AssignmentListProps> = ({ selectedCourse }) => {
         const submittedAt = mySubmission?.submitted_at || item.submitted_at || submissionObj?.submitted_at;
         
         if (submittedAt || (isSuccess && mySubmission) || (item.status === 'Submitted' || item.status === 'completed') || submissionObj) {
-            status = mySubmission?.grade ? 'Graded' : 'Submitted';
+            if (mySubmission?.grade) {
+                status = 'Graded';
+            } else {
+                status = 'Submitted';
+                if (item.due_date && submittedAt) {
+                    const dueDate = new Date(item.due_date);
+                    const subDate = new Date(submittedAt);
+                    if (subDate > dueDate) {
+                        status = 'Submitted Late';
+                    }
+                }
+            }
         } else if (item.due_date) {
             const dueDate = new Date(item.due_date);
             if (dueDate < new Date()) {

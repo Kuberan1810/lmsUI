@@ -30,10 +30,10 @@ const ProfileInfo = ({ role, onClick }: ProfileInfoProps) => {
             {/* Name + Role (hide on mobile) */}
             <div className="hidden sm:block">
                 <p className="text-sm font-medium text-[#333333] leading-tight">
-                    {user?.name}
+                    {user?.name || "Naveen"}
                 </p>
                 <p className="text-xs text-gray-500">
-                    {role}
+                    {role || "Student"}
                 </p>
             </div>
         </div>

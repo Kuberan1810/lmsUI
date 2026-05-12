@@ -113,9 +113,9 @@ const initialState: ResourcesState = {
         batch: "Batch A",
         category: "Test",
         description: "This test covers the basics of React and Redux. Make sure you have reviewed the last 3 modules.",
-        fromTime: "01:00 PM",
-        toTime: "02:00 PM",
-        date: "2026-03-24", // Today
+        fromTime: "01:00 AM", // Set to start early so it's likely 'Live' or 'Completed' today
+        toTime: "11:59 PM",   // Set to end late so it stays 'Live' all day
+        date: "2026-05-12", // Today
         questions: [
           { id: 1, text: "Which hook is used for side effects in React?", type: "mcq", options: [{ id: 1, text: "useState" }, { id: 2, text: "useEffect" }, { id: 3, text: "useContext" }, { id: 4, text: "useMemo" }], required: true, answerKey: [2], points: 5 },
           { id: 2, text: "What does 'RAG' stand for in AI?", type: "mcq", options: [{ id: 5, text: "Random Access Generation" }, { id: 6, text: "Retrieval-Augmented Generation" }, { id: 7, text: "Rapid AI Growth" }, { id: 8, text: "Recursive Analysis Group" }], required: true, answerKey: [6], points: 5 },
@@ -136,7 +136,7 @@ const initialState: ResourcesState = {
         description: "Final examination for Backend Architecture. Coverage: Microservices, SQL vs NoSQL, and API Design.",
         fromTime: "04:00 PM",
         toTime: "06:00 PM",
-        date: "2026-03-25", // Tomorrow
+        date: "2026-05-20", // Future -> Upcoming
         questions: [
           { id: 4, text: "Which database is known for being NoSQL?", type: "mcq", options: [{ id: 13, text: "PostgreSQL" }, { id: 14, text: "MySQL" }, { id: 15, text: "MongoDB" }, { id: 16, text: "Oracle" }], required: true, answerKey: [15], points: 10 },
           { id: 5, text: "What does REST stand for?", type: "mcq", options: [{ id: 17, text: "Representational State Transfer" }, { id: 18, text: "Remote State Text" }, { id: 19, text: "Regional Site Tool" }, { id: 20, text: "None of above" }], required: true, answerKey: [17], points: 10 }
@@ -156,7 +156,7 @@ const initialState: ResourcesState = {
         description: "Midterm test for UI/UX Design course.",
         fromTime: "09:00 AM",
         toTime: "10:30 AM",
-        date: "2026-03-23", // Yesterday
+        date: "2026-05-01", // Past -> Completed
         questions: [
           { id: 6, text: "What is a wireframe?", type: "mcq", options: [{ id: 21, text: "A colored final design" }, { id: 22, text: "A low-fidelity structural sketch" }, { id: 23, text: "A coding framework" }, { id: 24, text: "A user interview" }], required: true, answerKey: [22], points: 5 }
         ],

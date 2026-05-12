@@ -20,8 +20,8 @@ const QuickActionsModal = ({ onClose, onAction }: QuickActionsModalProps) => {
 
     const actions = [
         { title: "New class", icon: <People size={16} variant="Outline"  color="#F67300" /> },
-        { title: "New Courses", icon: <DocumentText size={16} variant="Outline"  color="#F67300" /> },
-        { title: "New Student", icon: <UserAdd size={16} variant="Outline"  color="#F67300" /> },
+        // { title: "New Courses", icon: <DocumentText size={16} variant="Outline"  color="#F67300" /> },
+        // { title: "New Student", icon: <UserAdd size={16} variant="Outline"  color="#F67300" /> },
         { title: "Announcement", icon: <NotificationBing size={20} variant="Outline"  color="#F67300" /> },
         { title: "Assignment", icon: <ClipboardText size={20} variant="Outline"  color="#F67300" /> },
         { title: "Test", icon: <Teacher size={20} variant="Outline"  color="#F67300" /> },

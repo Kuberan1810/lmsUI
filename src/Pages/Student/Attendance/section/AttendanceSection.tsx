@@ -20,8 +20,8 @@ type DayCell = {
 // ---------------- Mock Data ----------------
 const courses = [
   "AM101 - AI / ML Frontier AI Engineer",
-  "SS102 - System and Software Systems",
-  "QI103 - Quantum Intelligence",
+  // "SS102 - System and Software Systems",
+  // "QI103 - Quantum Intelligence",
 ];
 
 // Static mock classes (existing)
