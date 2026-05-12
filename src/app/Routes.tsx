@@ -53,10 +53,10 @@ import AdminDashboard from "../Pages/Admin/Dashboard/Dashboard";
 import AdminCourses from "../Pages/Admin/Courses/Courses";
 import AdminLayout from "../Components/Admin/AdminLayout";
 
-import AdminInstructors from "../Pages/Admin/users/Instructors/Instructors";
-import AdminStudents from "../Pages/Admin/users/Students/Students";
-import AdminStudentProfile from "../Pages/Admin/users/Students/StudentProfile";
-import AdminStudentCertificate from "../Pages/Admin/users/Students/Certificate";
+import AdminInstructors from "../Pages/Admin/Users/Instructors/Instructors";
+import AdminStudents from "../Pages/Admin/Users/Students/Students";
+import AdminStudentProfile from "../Pages/Admin/Users/Students/StudentProfile";
+import AdminStudentCertificate from "../Pages/Admin/Users/Students/Certificate";
 
 import AdminCommunity from "../Pages/Admin/Community/Community";
 import AdminChat from "../Pages/Admin/Chat/Chat";
@@ -67,7 +67,7 @@ import UploadedContent from "../Pages/Admin/Users/Instructors/UploadedContent";
 import AdminInstructorProfile from "../Pages/Admin/Users/Instructors/InstructorProfile/InstructorProfile";
 
 
-import AdminCourseBatchDetails from "../Pages/Admin/users/Instructors/coursebatchdetails/CourseBatchDetails";
+import AdminCourseBatchDetails from "../Pages/Admin/Users/Instructors/coursebatchdetails/CourseBatchDetails";
 
 import AdminProfile from "../Pages/Admin/Profile/AdminProfile";
 
